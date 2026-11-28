@@ -206,6 +206,29 @@ export function diff(date1: DateLike, date2: DateLike, unit: QUnitType | OpUnitT
 }
 
 /**
+ * 将剩余时间向下取整为天或小时，不足一小时按一小时显示
+ * @param target 到期时间
+ * @param baseDate 基准时间，默认为当前时间
+ * @returns 满 24 小时显示整天数，否则显示整小时数。已到期或日期无效时返回空字符串
+ * @group Date
+ * @example
+ * ```ts
+ * formatRemainingTime('2023-05-16 23:59', '2023-05-15') // "1 天"
+ * formatRemainingTime('2023-05-15 00:30', '2023-05-15') // "1 小时"
+ * ```
+ */
+export function formatRemainingTime(target: DateLike, baseDate?: DateLike): string {
+  const remainingMs = diff(target, baseDate, 'millisecond')
+  if (target !== undefined && remainingMs > 0) {
+    const hours = Math.floor(remainingMs / 3_600_000)
+    if (hours >= 24)
+      return `${Math.floor(hours / 24)} 天`
+    return `${Math.max(1, hours)} 小时`
+  }
+  return ''
+}
+
+/**
  * 向日期添加指定时间
  * @param date 原始日期
  * @param amount 要添加的数量，可以为负数
