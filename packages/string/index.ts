@@ -178,6 +178,24 @@ export function isValidUrl(url: string): boolean {
 }
 
 /**
+ * 检查字符串是否为以 http:// 或 https:// 开头的有效 URL
+ * @param url 要检查的 URL 字符串
+ * @returns 有效的 HTTP 或 HTTPS 地址返回 true，否则返回 false
+ * @group String
+ * @example
+ * ```ts
+ * isHttpUrl('https://example.com') // true
+ * isHttpUrl('HTTP://localhost:3000') // true
+ * isHttpUrl('https://') // false
+ * isHttpUrl('ftp://example.com') // false
+ * isHttpUrl('/images/logo.png') // false
+ * ```
+ */
+export function isHttpUrl(url: string): boolean {
+  return /^https?:\/\//i.test(url) && isValidUrl(url)
+}
+
+/**
  * 检查字符串是否为有效的电子邮件地址
  * @param email 要检查的电子邮件地址
  * @returns 如果是有效的电子邮件地址则返回 true，否则返回 false
